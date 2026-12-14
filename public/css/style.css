@@ -1,0 +1,169 @@
+/* ==========================================================
+   Menedżer wydatków – style.css
+   1. Baza  2. Pasek górny  3. Formularze i przyciski
+   4. Karty i tabele  5. Układ i wykres  6. Paginacja
+   7. Motyw ciemny  8. Motyw wysokiego kontrastu
+   9. Responsywność
+   ========================================================== */
+
+/* ---------- 1. BAZA ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+img, canvas, svg { max-width: 100%; height: auto; }
+h1 { font-size: clamp(1.4rem, 4vw, 2rem); overflow-wrap: anywhere; }
+.container { max-width: 1200px; margin: 24px auto; padding: 0 16px; }
+.footer { text-align: center; padding: 16px; color: #666; }
+
+/* ---------- 2. PASEK GÓRNY ---------- */
+.topbar { display: flex; justify-content: space-between; align-items: center;
+          background: #1f3a5f; color: #fff; padding: 12px 24px; }
+.topbar a, .topbar span { color: #fff; text-decoration: none; }
+.topbar nav { display: flex; gap: 16px; align-items: center; }
+.topbar nav form { margin: 0; }
+.brand { font-size: 1.6rem; font-weight: bold; letter-spacing: .3px; }
+.nav-toggle { display: none; margin: 0; }
+
+.topbar .logout-btn {
+    margin: 0; padding: 0;
+    background: none; border: 0; border-radius: 0;
+    font: inherit; cursor: pointer;
+    color: #ff6b6b;
+}
+.topbar .logout-btn:hover { text-decoration: underline; }
+
+/* ---------- 3. FORMULARZE I PRZYCISKI ---------- */
+label { display: block; margin-top: 12px; font-weight: bold; }
+label.inline { font-weight: normal; }
+input[type="text"], input[type="email"], input[type="password"],
+input[type="number"], input[type="date"], select, textarea {
+    width: 100%; padding: 8px; margin-top: 4px;
+}
+input[type="color"] { width: 100%; height: 44px; padding: 2px; margin-top: 4px; }
+input, select, textarea, button { font-size: 16px; }
+button { margin-top: 16px; padding: 8px 16px; background: #1f3a5f; color: #fff;
+         border: 0; border-radius: 4px; cursor: pointer; }
+.inline-form { display: inline; }
+.inline-form button { margin: 0; padding: 4px 10px; background: #b00020; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.form-actions button { margin-top: 0; }
+.error { color: #b00020; margin: 4px 0 0; font-size: 14px; }
+.success { background: #e6f4ea; color: #1e6b34; padding: 8px 12px; border-radius: 4px; }
+
+/* ---------- 4. KARTY I TABELE ---------- */
+.card { background: #fff; padding: 24px; border-radius: 8px; width: 100%; max-width: 420px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .1); }
+.card-title { margin: 0 0 12px; font-size: 1.1rem; }
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; background: #fff; }
+.table th, .table td { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; overflow-wrap: anywhere; }
+.swatch { display: inline-block; width: 20px; height: 20px; border-radius: 4px; }
+.actions { white-space: nowrap; }
+.actions a, .actions .inline-form { display: inline-block; vertical-align: middle; margin-right: 8px; }
+.cat-row { margin-bottom: 8px; }
+.cat-bar { background: rgba(128, 128, 128, .3); border-radius: 4px; height: 12px; }
+
+/* ---------- 5. UKŁAD DWUKOLUMNOWY I WYKRES ---------- */
+.split-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 16px;
+}
+.split-left, .split-right, .tiles { min-width: 0; }
+.tiles { display: grid; gap: 16px; }
+.tiles .card, .chart-card, .split-right .card { max-width: none; }
+.chart-box { position: relative; height: 300px; }
+
+/* ---------- 6. PAGINACJA ---------- */
+.pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+              list-style: none; padding: 0; margin: 16px 0; }
+.pagination .page-link, .pagination li > span {
+    display: block; min-width: 32px; padding: 6px 10px; font-size: 14px;
+    text-align: center; text-decoration: none;
+    border: 1px solid rgba(128, 128, 128, .5); border-radius: 4px;
+}
+.pagination .active .page-link, .pagination .active > span {
+    background: #1f3a5f; color: #fff; font-weight: bold;
+}
+.pagination .disabled .page-link, .pagination .disabled > span { opacity: .45; }
+
+/* ---------- 7. MOTYW CIEMNY ---------- */
+[data-theme="dark"] body { background: #000; color: #fff; }
+[data-theme="dark"] a { color: #fff; }
+[data-theme="dark"] nav,
+[data-theme="dark"] header { background: #fff; color: #000; }
+[data-theme="dark"] nav a,
+[data-theme="dark"] header a { color: #000; }
+[data-theme="dark"] .card,
+[data-theme="dark"] table { background: #000; color: #fff; border-color: #444; }
+[data-theme="dark"] th,
+[data-theme="dark"] td { border-color: #444; }
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea { background: #111; color: #fff; border: 1px solid #666; }
+[data-theme="dark"] nav select,
+[data-theme="dark"] header select { background: #fff; color: #000; border: 1px solid #000; }
+[data-theme="dark"] button { background: #fff; color: #000; border: 1px solid #fff; }
+[data-theme="dark"] .topbar .logout-btn { background: none; border: 0; color: #c00020; }
+
+/* ---------- 8. MOTYW WYSOKIEGO KONTRASTU ---------- */
+[data-theme="contrast"],
+[data-theme="contrast"] body,
+[data-theme="contrast"] nav,
+[data-theme="contrast"] header,
+[data-theme="contrast"] .card,
+[data-theme="contrast"] table,
+[data-theme="contrast"] input,
+[data-theme="contrast"] select,
+[data-theme="contrast"] textarea,
+[data-theme="contrast"] button { background: #000 !important; }
+[data-theme="contrast"] * { color: #ff0 !important; border-color: #ff0 !important; }
+[data-theme="contrast"] input,
+[data-theme="contrast"] select,
+[data-theme="contrast"] textarea,
+[data-theme="contrast"] button { border: 2px solid #ff0 !important; }
+[data-theme="contrast"] nav,
+[data-theme="contrast"] header { border-bottom: 2px solid #ff0; }
+[data-theme="contrast"] .topbar .logout-btn { border: 0 !important; }
+
+/* ---------- 9. RESPONSYWNOŚĆ ---------- */
+@media (max-width: 900px) {
+    .split-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+    .container { padding: 0 12px; }
+    .brand { font-size: 1.3rem; }
+    .footer { padding: 12px; font-size: 14px; }
+
+    .topbar { flex-wrap: wrap; gap: 8px; padding: 12px; }
+    .nav-toggle { display: block; }
+    .topbar nav { display: none; flex-direction: column; align-items: flex-start;
+                  width: 100%; gap: 10px; padding-top: 8px; }
+    .topbar nav.open { display: flex; }
+    .topbar nav select { width: auto; margin: 0; }
+    .topbar .logout-btn { padding: 6px 0; }
+
+    .card { padding: 16px; max-width: none; }
+    form.card button[type="submit"] { width: 100%; min-height: 44px; }
+    .inline-form button { min-height: 36px; }
+    .form-actions { flex-direction: column; align-items: stretch; }
+    .form-actions a { text-align: center; padding: 10px; }
+    .chart-box { height: 240px; }
+
+    .pagination .page-link, .pagination li > span { min-width: 28px; padding: 5px 8px; font-size: 13px; }
+
+    /* tabele jako karty (klasa .table-stack + data-label w <td>) */
+    .table-stack thead { display: none; }
+    .table-stack, .table-stack tbody, .table-stack tr, .table-stack td { display: block; width: 100%; }
+    .table-stack tr { margin-bottom: 12px; border: 1px solid rgba(128, 128, 128, .4);
+                      border-radius: 8px; overflow: hidden; }
+    .table-stack td { display: flex; justify-content: space-between; gap: 12px; text-align: right;
+                      border-bottom: 1px solid rgba(128, 128, 128, .25); }
+    .table-stack td::before { content: attr(data-label); font-weight: bold; text-align: left; }
+    .table-stack td[colspan] { display: block; text-align: center; }
+    .table-stack td[colspan]::before { content: none; }
+    .table-stack .actions { white-space: normal; align-items: center; }
+}
+
