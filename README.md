@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💸 Menedżer wydatków
+#  Menedżer wydatków
 
 **Osobisty budżet w przeglądarce: wydatki, kategorie, subskrypcje i raporty z wykresami.**
 
