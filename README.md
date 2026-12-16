@@ -14,6 +14,17 @@
 </div>
 
 ---
+![Screenshot1](docs/screenshots/1.png)
+![Screenshot2](docs/screenshots/2.png)
+![Screenshot3](docs/screenshots/3.png)
+![Screenshot4](docs/screenshots/4.png)
+![Screenshot5](docs/screenshots/5.png)
+![Screenshot6](docs/screenshots/6.png)
+![Screenshot7](docs/screenshots/7.png)
+![Screenshot8](docs/screenshots/8.png)
+![Screenshot9](docs/screenshots/9.png)
+
+---
 
 ## Spis treści
 
